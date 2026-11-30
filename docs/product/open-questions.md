@@ -41,3 +41,39 @@ Each entry names the capabilities affected and what closes it.
 | OQ-34 | Which DGN V7 element types does the open reader cover, and which licence or specification governs each? | CB-CONNECT-015 | A reader review recorded in the interoperability document. |
 | OQ-35 | Which commands, views and document sizes does the browser build support within browser memory and threading limits, and what is the minimum work package for tablet use? | CB-TOUCH-001, CB-TOUCH-004, CB-TOUCH-014 | Measurements of the WebAssembly build on representative documents. |
 | OQ-36 | Which design criteria sets can ship with the product under a clear licence and which must be supplied by the user, and what task-success threshold must each assistance capability meet before the panel offers it? | CB-ASSIST-001 to CB-ASSIST-019 | A criteria data review and thresholds recorded with the assistance task suite after its first live runs |
+
+
+## Draft decisions
+
+Proposed material only: a draft is not a decision. The maintainer rules on each question, and a
+ruling replaces its draft. OQ-17 and OQ-18 are drafted together with the
+[geo reference specification](../architecture/geo-reference.md).
+
+### OQ-17 Geoid and transformation grid distribution
+
+**Proposal.** Three distribution classes for geoid, transformation grid and declination model
+files, decided per file:
+
+1. **Bundled**: only files whose licence is on the dependency allowlist after a per-file review;
+   each entry in the catalog carries name, version, area of use, source, licence and checksum.
+2. **Install-on-request**: files whose redistribution terms do not allow bundling are downloaded
+   once on explicit request and work offline from then on; the request names the file's licence.
+3. **User-supplied**: files the user already holds, registered by path and verified by checksum.
+
+No silent fallback: an operation that needs a missing file is listed as unavailable with the file
+named, never substituted by another operation ([geo reference](../architecture/geo-reference.md),
+section 4). The same policy covers the magnetic declination model of CB-GEO-007. Closed when the
+maintainer accepts the class list together with the licence review results.
+
+### OQ-18 The US survey foot after its retirement
+
+**Proposal.** The three unit identities are permanent and exact: the meter, the international
+foot (0.3048 m exactly) and the US survey foot (1200/3937 m exactly). A conversion between
+identities is never applied implicitly: an import or a document that does not declare its
+identity asks once, and the loss report names the identity used. A display-unit change never
+modifies stored values; display conversion applies the rational constants in a fixed operation
+order, so results are reproducible and a round trip stays within two units in the last place. The
+US survey foot remains a first-class identity because data that predates its retirement continues
+to arrive, and exports declare the identity in their metadata. Test cases: GT-003, GT-004 and the
+unit vectors of the [vector corpus](../architecture/geo-reference.md). Closed when the maintainer
+rules on the identities and the conversion rules.

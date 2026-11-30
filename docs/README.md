@@ -14,6 +14,7 @@ Every document in this repository, one line each.
 | [architecture/dependency-chain.md](architecture/dependency-chain.md) | The surface-to-quantities chain on the regeneration graph |
 | [architecture/styles-and-labels.md](architecture/styles-and-labels.md) | Object styles, label styles, tables, inheritance and libraries |
 | [architecture/interoperability.md](architecture/interoperability.md) | Formats by direction and fidelity, mapping, validation, loss reporting |
+| [architecture/geo-reference.md](architecture/geo-reference.md) | Document coordinate reference record, catalog, CRS change, ground and grid, area of use, acceptance vectors |
 | [roadmap.md](roadmap.md) | Milestones mapped onto suite phases with exit criteria |
 | [adr/README.md](adr/README.md) | Product decision index and template |
 | [glossary.md](glossary.md) | Product vocabulary |
