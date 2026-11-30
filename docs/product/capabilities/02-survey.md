@@ -4,6 +4,11 @@ This area turns field measurements into coordinated points and linework. It cove
 groups, description keys, the survey database, field data import, raw observation reduction, figures, networks, traverse and
 least-squares adjustment, and stakeout output.
 
+Point behavior is specified in detail in
+[survey points](../../architecture/survey-points.md): the record, numbering and collision policies,
+the lock invariant, the description key and point group grammars, the copy and exchange policies, the
+one-million-point import and the acceptance tests for CB-SURV-001 to CB-SURV-014.
+
 ## Domain objects
 
 - **Point**: a numbered position with elevation, descriptions, lock state and user properties.
@@ -29,7 +34,7 @@ least-squares adjustment, and stakeout output.
 | CB-SURV-008 | Group display overrides | A group can override point style and label style for its members; when a point belongs to several groups, group priority resolves the override. Overrides never modify the points. | T1 | 3 |
 | CB-SURV-009 | Description keys | Ordered rule sets match raw descriptions by pattern and parameters and assign point style, label style, layer, symbol scale, rotation from a parameter and the full-description format. Rules apply on creation and import and can be reapplied on demand; several sets combine by precedence. | T1 | 3 |
 | CB-SURV-010 | User-defined point properties | Typed property classifications (text, integer, real, enumeration, length, angle) attach to points, edit in the table, and are available in labels, point group rules and exports. | T2 | 3 |
-| CB-SURV-011 | Elevations from surface | Point elevations are assigned from a surface once, or linked so that the points follow later surface changes. The command reports every changed point. | T1 | 3 |
+| CB-SURV-011 | Elevations from surface | Point elevations are assigned from a surface once, or linked so that the points follow later surface changes. The command reports every changed point; a locked point refuses the write, is reported, and its link is marked blocked. | T1 | 3 |
 | CB-SURV-012 | Geodetic point coordinates | Points show and accept latitude, longitude and ellipsoidal height, converted through the document CRS and its recorded transformation. | T2 | 3 |
 | CB-SURV-013 | Point reports | Reports list points, inverses between points and station and offset to an alignment, output as CSV, PDF or HTML from report templates (CB-AUTO-009). | T1 | 3 |
 | CB-SURV-014 | Point copy between documents | Points copy between documents with a number-collision policy, and the copies record the source document and point identifiers. | T2 | 3 |
