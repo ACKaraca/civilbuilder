@@ -4,6 +4,12 @@ This area places every CivilBuilder document on the earth and lets geospatial so
 design without a conversion step. It covers coordinate reference systems, datums, ground and grid
 coordinates, units, and live geospatial layers that are referenced rather than copied.
 
+Coordinate reference behavior is specified in detail in
+[geo reference](../../architecture/geo-reference.md): the document record, the catalog and custom
+definitions, the CRS change command with its displacement report, ground and grid factors,
+vertical references, the georeference check on import, the acceptance vector corpus, and the
+acceptance tests for CB-GEO-001 to CB-GEO-012.
+
 ## Domain objects
 
 - **Coordinate reference record**: horizontal CRS, vertical reference, transformation pipeline and
