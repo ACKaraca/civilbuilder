@@ -10,7 +10,8 @@ Rust end to end, built on `arc-core`; native documents are `.civilb` Arc documen
 
 ## Status and where to start
 
-Design phase: no code and no builds exist. Read in this order: `README.md`, `docs/product/vision.md`,
+Design phase: the initial `civilbuilder-model` crate is implemented; higher layers and `arc-core`
+dependencies remain unfinished. Read in this order: `README.md`, `docs/product/vision.md`,
 `docs/product/capabilities/README.md`, `docs/architecture/overview.md`,
 `docs/architecture/domain-model.md`, `docs/architecture/dependency-chain.md`, `docs/roadmap.md`,
 `docs/adr/README.md`.
@@ -31,12 +32,11 @@ xtask/                           workspace tasks
 
 ## Commands
 
-No build exists yet. Once code lands, these apply:
+The current model crate supports these checks:
 
 - `cargo fmt --check`
 - `cargo clippy --workspace --all-targets -- -D warnings`
-- `cargo nextest run --workspace`
-- `cargo xtask layers`
+- `cargo test --workspace`
 
 ## Suite rules
 
