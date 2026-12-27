@@ -10,6 +10,20 @@ data handling, provenance and evaluation are in
 panel is [CB-AUTO-015](25-automation.md) and the protocol endpoint is
 [CB-AUTO-014](25-automation.md). Every capability here also has a manual and scripted path.
 
+## Assistance layers
+
+Assistance comes in the two layers of the suite ([assistance layers](https://github.com/ACKaraca/arc-suite/blob/main/docs/architecture/assistance.md#assistance-layers)).
+
+| Layer | In this product |
+|---|---|
+| Open layer | Part of this repository and of every release build. Every capability in this file is offered here, with a local model, the user's own API key, an organization endpoint or an external assistant program connected over the Model Context Protocol |
+| Member service | Optional, operated outside the repositories and used with a membership. It works through the open service client of `arc-app`; CivilBuilder has no code of its own for it. The service requests CivilBuilder's tools, and CivilBuilder runs them, checks the result and shows every change for approval |
+
+The service's longer agent runs are aimed at tasks with many dependent steps: alignment, profile,
+grading and parcel options under criteria, and network layouts (CB-ASSIST-007 to CB-ASSIST-010,
+CB-ASSIST-013). The same rows stay available in the open layer, and the task suite below measures
+both.
+
 ## Domain objects
 
 | Object | Key properties | Relationships |
